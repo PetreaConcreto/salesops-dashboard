@@ -1,0 +1,363 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="site-shell">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand">
+        <span class="brand-mark"><i data-lucide="bar-chart-3"></i></span>
+        <div>
+          <strong>SalesOps</strong>
+          <small>Inteligência comercial</small>
+        </div>
+      </div>
+
+      <nav class="app-nav" aria-label="Menu principal">
+        <button class="nav-item active" type="button" data-view="home">
+          <i data-lucide="home"></i>
+          Início
+        </button>
+        <button class="nav-item" type="button" data-view="executive">
+          <i data-lucide="layout-dashboard"></i>
+          Executivo
+        </button>
+        <button class="nav-item" type="button" data-view="sales">
+          <i data-lucide="line-chart"></i>
+          Vendas
+        </button>
+        <button class="nav-item" type="button" data-view="products">
+          <i data-lucide="boxes"></i>
+          Produtos
+        </button>
+        <button class="nav-item" type="button" data-view="market">
+          <i data-lucide="map"></i>
+          Mercado
+        </button>
+        <button class="nav-item" type="button" data-view="customers">
+          <i data-lucide="users"></i>
+          Clientes
+        </button>
+      </nav>
+
+      <div class="scope-pill">
+        <span id="scope-total">Carregando</span>
+        <small id="scope-period">Aguardando filtros</small>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-main">
+    <header class="app-header">
+      <div>
+        <span class="screen-kicker" id="view-kicker">Central</span>
+        <h1 id="view-title">Inteligência comercial</h1>
+        <p id="view-subtitle">Recorte ativo pronto para análise.</p>
+      </div>
+      <div class="header-actions">
+        <button class="button button-secondary" id="btn-reset" type="button">
+          <i data-lucide="rotate-ccw"></i>
+          Resetar
+        </button>
+        <button class="button button-primary" id="btn-open-filters" type="button">
+          <i data-lucide="sliders-horizontal"></i>
+          Filtros
+        </button>
+      </div>
+    </header>
+
+    {% if bootstrap_error %}
+      <section class="alert-panel">
+        <h2>Base de dados indisponível</h2>
+        <p>{{ bootstrap_error }}</p>
+      </section>
+    {% else %}
+      <main class="view-stack">
+        <section class="app-view active" data-view-panel="home">
+          <div class="home-grid">
+            <article class="home-hero">
+              <span class="screen-kicker">Visão inicial</span>
+              <h2>Central de decisão comercial</h2>
+              <p id="home-summary">Carregando indicadores consolidados.</p>
+              <div class="home-metrics">
+                <div>
+                  <span>Receita</span>
+                  <strong id="home-revenue">R$ 0</strong>
+                </div>
+                <div>
+                  <span>Margem</span>
+                  <strong id="home-margin">0,0%</strong>
+                </div>
+                <div>
+                  <span>Transações</span>
+                  <strong id="home-transactions">0</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="chart-panel home-chart">
+              <div class="panel-heading">
+                <div>
+                  <span class="screen-kicker">Pulso</span>
+                  <h2>Tendência recente</h2>
+                </div>
+              </div>
+              <div class="chart compact-chart" id="home-trend"></div>
+            </article>
+          </div>
+
+          <div class="module-grid">
+            <button class="module-card" type="button" data-target-view="executive">
+              <span><i data-lucide="layout-dashboard"></i></span>
+              <strong>Executivo</strong>
+              <small id="module-executive">Indicadores consolidados</small>
+            </button>
+            <button class="module-card" type="button" data-target-view="sales">
+              <span><i data-lucide="line-chart"></i></span>
+              <strong>Vendas</strong>
+              <small id="module-sales">Canais ativos</small>
+            </button>
+            <button class="module-card" type="button" data-target-view="products">
+              <span><i data-lucide="boxes"></i></span>
+              <strong>Produtos</strong>
+              <small id="module-products">Categorias ativas</small>
+            </button>
+            <button class="module-card" type="button" data-target-view="market">
+              <span><i data-lucide="map"></i></span>
+              <strong>Mercado</strong>
+              <small id="module-market">Regiões ativas</small>
+            </button>
+            <button class="module-card" type="button" data-target-view="customers">
+              <span><i data-lucide="users"></i></span>
+              <strong>Clientes</strong>
+              <small id="module-customers">Segmentos ativos</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="app-view" data-view-panel="executive">
+          <div class="kpi-grid">
+            <article class="kpi-card accent-blue">
+              <div class="kpi-label"><span>Faturamento</span><i data-lucide="circle-dollar-sign"></i></div>
+              <strong id="kpi-receita">R$ 0</strong>
+              <small id="delta-receita">0,0% vs período anterior</small>
+            </article>
+            <article class="kpi-card accent-green">
+              <div class="kpi-label"><span>Lucro líquido</span><i data-lucide="trending-up"></i></div>
+              <strong id="kpi-lucro">R$ 0</strong>
+              <small id="delta-lucro">0,0% vs período anterior</small>
+            </article>
+            <article class="kpi-card accent-violet">
+              <div class="kpi-label"><span>Margem</span><i data-lucide="percent"></i></div>
+              <strong id="kpi-margem">0,0%</strong>
+              <small id="delta-margem">0,0% vs período anterior</small>
+            </article>
+            <article class="kpi-card accent-amber">
+              <div class="kpi-label"><span>Unidades</span><i data-lucide="package"></i></div>
+              <strong id="kpi-unidades">0</strong>
+              <small id="delta-unidades">0,0% vs período anterior</small>
+            </article>
+          </div>
+          <div class="analysis-grid">
+            <article class="chart-panel span-2">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Série temporal</span><h2>Evolução mensal</h2></div>
+                <small>Faturamento e lucro</small>
+              </div>
+              <div class="chart chart-large" id="exec-monthly"></div>
+            </article>
+            <article class="chart-panel">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Ritmo</span><h2>Tendência diária</h2></div>
+                <small>Últimos 15 dias</small>
+              </div>
+              <div class="chart" id="exec-daily"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="app-view" data-view-panel="sales">
+          <div class="analysis-grid">
+            <article class="chart-panel">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Canais</span><h2>Mix de vendas</h2></div>
+                <small>Participação na receita</small>
+              </div>
+              <div class="donut-stage">
+                <div class="chart chart-donut" id="sales-channel"></div>
+                <div class="donut-legend" id="legend-sales-channel"></div>
+              </div>
+            </article>
+            <article class="chart-panel">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Clientes</span><h2>Segmentos</h2></div>
+                <small>Receita por perfil</small>
+              </div>
+              <div class="chart" id="sales-segment-bars"></div>
+            </article>
+            <article class="chart-panel span-2">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Tração</span><h2>Ritmo comercial</h2></div>
+                <small>Receita diária</small>
+              </div>
+              <div class="chart" id="sales-daily"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="app-view" data-view-panel="products">
+          <div class="analysis-grid">
+            <article class="chart-panel span-2">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Categorias</span><h2>Receita e lucro por produto</h2></div>
+                <small>Comparativo por linha</small>
+              </div>
+              <div class="chart chart-large" id="products-category-grouped"></div>
+            </article>
+            <article class="chart-panel span-2">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Ranking</span><h2>Concentração de receita</h2></div>
+                <small>Top categorias</small>
+              </div>
+              <div class="chart" id="products-category"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="app-view" data-view-panel="market">
+          <div class="analysis-grid">
+            <article class="chart-panel span-2">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Estados</span><h2>Faturamento por mercado</h2></div>
+                <small>Distribuição regional</small>
+              </div>
+              <div class="chart chart-large" id="market-region"></div>
+            </article>
+            <article class="chart-panel">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Canais</span><h2>Modelo comercial</h2></div>
+                <small>Mix por receita</small>
+              </div>
+              <div class="donut-stage">
+                <div class="chart chart-donut" id="market-channel"></div>
+                <div class="donut-legend" id="legend-market-channel"></div>
+              </div>
+            </article>
+            <article class="insight-panel">
+              <span class="screen-kicker">Resumo</span>
+              <strong id="market-leader">Carregando</strong>
+              <p id="market-insight">Calculando concentração regional.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="app-view" data-view-panel="customers">
+          <div class="analysis-grid">
+            <article class="chart-panel">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Segmentos</span><h2>Mix de clientes</h2></div>
+                <small>Participação na receita</small>
+              </div>
+              <div class="donut-stage">
+                <div class="chart chart-donut" id="customers-segment"></div>
+                <div class="donut-legend" id="legend-customers-segment"></div>
+              </div>
+            </article>
+            <article class="chart-panel">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Comparativo</span><h2>Receita por segmento</h2></div>
+                <small>Ranking comercial</small>
+              </div>
+              <div class="chart" id="customers-segment-bars"></div>
+            </article>
+            <article class="chart-panel span-2">
+              <div class="panel-heading">
+                <div><span class="screen-kicker">Comportamento</span><h2>Evolução do recorte</h2></div>
+                <small>Faturamento e lucro</small>
+              </div>
+              <div class="chart chart-large" id="customers-monthly"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <div class="filter-backdrop" id="filter-backdrop"></div>
+      <aside class="filter-drawer" id="filter-drawer" aria-label="Filtros">
+        <div class="drawer-head">
+          <div>
+            <span class="screen-kicker">Menu de filtros</span>
+            <h2>Recorte da análise</h2>
+          </div>
+          <button class="icon-button" id="btn-close-filters" type="button" aria-label="Fechar filtros">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <section class="filter-menu-card">
+            <div class="filter-menu-title">
+              <i data-lucide="calendar-days"></i>
+              <span>Período</span>
+            </div>
+            <label class="date-input" for="start_date">
+              <span>Data inicial</span>
+              <input id="start_date" type="date">
+            </label>
+            <label class="date-input" for="end_date">
+              <span>Data final</span>
+              <input id="end_date" type="date">
+            </label>
+          </section>
+
+          <section class="filter-menu-card">
+            <div class="filter-menu-title">
+              <i data-lucide="map-pin"></i>
+              <span>Região</span>
+              <button type="button" data-select-all="regiao">Todas</button>
+            </div>
+            <div class="filter-options" id="filter-menu-regiao"></div>
+          </section>
+
+          <section class="filter-menu-card">
+            <div class="filter-menu-title">
+              <i data-lucide="users"></i>
+              <span>Segmento</span>
+              <button type="button" data-select-all="segmento">Todos</button>
+            </div>
+            <div class="filter-options" id="filter-menu-segmento"></div>
+          </section>
+
+          <section class="filter-menu-card">
+            <div class="filter-menu-title">
+              <i data-lucide="radio-tower"></i>
+              <span>Canal</span>
+              <button type="button" data-select-all="canal">Todos</button>
+            </div>
+            <div class="filter-options" id="filter-menu-canal"></div>
+          </section>
+
+          <section class="filter-menu-card">
+            <div class="filter-menu-title">
+              <i data-lucide="tag"></i>
+              <span>Categoria</span>
+              <button type="button" data-select-all="categoria">Todas</button>
+            </div>
+            <div class="filter-options" id="filter-menu-categoria"></div>
+          </section>
+        </div>
+
+        <div class="drawer-actions">
+          <button class="button button-secondary" id="btn-clear-filters" type="button">
+            <i data-lucide="rotate-ccw"></i>
+            Resetar
+          </button>
+          <button class="button button-primary" id="btn-apply-filters" type="button">
+            <i data-lucide="sparkles"></i>
+            Aplicar filtros
+          </button>
+        </div>
+      </aside>
+    {% endif %}
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
